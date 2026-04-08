@@ -1,0 +1,16 @@
+<?php 
+
+    function  myAutoload($class){
+        if(preg_match('/\A\W+\Z/', $class)){
+            include 'classes/' . $class . ".php";
+
+        }
+    }
+
+    spl_autoload_register('myAutoload');
+
+    $cat = new Cat();
+    echo $cat->name;
+
+
+?>
